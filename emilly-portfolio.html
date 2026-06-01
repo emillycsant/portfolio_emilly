@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emilly Castro — Consultora Técnica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --ink:#0a0710;
+  --ink2:#1a1424;
+  --ink3:#2c2340;
+  --violet:#7c3aed;
+  --violet2:#6d28d9;
+  --violet3:#4c1d95;
+  --violet-light:#a78bfa;
+  --violet-pale:#ede9fe;
+  --lilac:#c4b5fd;
+  --white:#faf8ff;
+  --off:#f0ebff;
+  --muted:#9585b8;
+  --border:rgba(124,58,237,0.15);
+  --border2:rgba(124,58,237,0.3);
+  --serif:'Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'DM Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--white);font-family:var(--sans);font-size:15px;line-height:1.7;overflow-x:hidden}
+::selection{background:rgba(167,139,250,0.3);color:var(--white)}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--violet3);border-radius:2px}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:60px;
+  background:rgba(10,7,16,0.85);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:var(--serif);font-size:1.1rem;color:var(--white);letter-spacing:0.02em;cursor:default}
+.nav-logo em{color:var(--violet-light);font-style:normal}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;letter-spacing:0.04em;transition:color 0.2s}
+.nav-links a:hover{color:var(--violet-light)}
+.nav-cta{
+  background:var(--violet);color:#fff;
+  font-family:var(--sans);font-size:12px;font-weight:500;
+  padding:7px 18px;border-radius:40px;
+  text-decoration:none;letter-spacing:0.04em;
+  transition:background 0.2s;
+  border:none;cursor:pointer;
+}
+.nav-cta:hover{background:var(--violet2)}
+
+/* HERO */
+#hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 420px;
+  gap:0;
+  align-items:stretch;
+  padding-top:60px;
+  max-width:1180px;
+  margin:0 auto;
+  padding-left:3rem;
+  padding-right:3rem;
+}
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 4rem 5rem 0;
+  border-right:1px solid var(--border);
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(124,58,237,0.12);
+  border:1px solid var(--border2);
+  border-radius:40px;
+  padding:5px 14px;
+  font-size:11px;font-family:var(--mono);
+  color:var(--violet-light);letter-spacing:0.08em;
+  margin-bottom:2rem;
+  width:fit-content;
+}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--violet-light);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-h1{
+  font-family:var(--serif);
+  font-size:clamp(3rem,6vw,5rem);
+  font-weight:900;
+  line-height:0.95;
+  letter-spacing:-0.02em;
+  margin-bottom:2rem;
+  color:var(--white);
+}
+.hero-h1 .line2{
+  color:var(--violet-light);
+  font-style:italic;
+  display:block;
+}
+.hero-desc{
+  font-size:15px;color:var(--muted);line-height:1.9;
+  max-width:440px;margin-bottom:2.5rem;
+}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:2.5rem}
+.chip{
+  font-family:var(--mono);font-size:11px;
+  padding:4px 12px;border-radius:4px;
+  border:1px solid var(--border2);
+  color:var(--lilac);
+  background:rgba(124,58,237,0.07);
+  letter-spacing:0.03em;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{
+  font-family:var(--sans);font-size:13px;font-weight:500;
+  padding:11px 24px;border-radius:8px;
+  text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  transition:all 0.15s;cursor:pointer;border:none;
+}
+.btn-fill{background:var(--violet);color:#fff}
+.btn-fill:hover{background:var(--violet2);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border2)}
+.btn-ghost:hover{color:var(--violet-light);border-color:var(--violet-light)}
+
+/* HERO RIGHT */
+.hero-right{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:5rem 0 5rem 3.5rem;
+  gap:16px;
+}
+.info-block{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px 24px;
+}
+.info-block-label{
+  font-family:var(--mono);font-size:10px;letter-spacing:0.1em;
+  color:var(--muted);text-transform:uppercase;margin-bottom:8px;
+}
+.info-block-val{font-size:13px;color:var(--white);line-height:1.7}
+.info-block-val strong{color:var(--violet-light)}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat-mini{
+  background:rgba(124,58,237,0.1);
+  border:1px solid var(--border2);
+  border-radius:10px;
+  padding:16px 18px;
+  text-align:center;
+}
+.stat-mini-n{font-family:var(--serif);font-size:2rem;font-weight:700;color:var(--violet-light);line-height:1}
+.stat-mini-l{font-size:11px;color:var(--muted);margin-top:4px;font-family:var(--mono)}
+.lang-row{display:flex;flex-direction:column;gap:8px}
+.lang-item{display:flex;align-items:center;gap:10px}
+.lang-name{font-size:12px;color:var(--white);min-width:80px;font-family:var(--mono)}
+.lang-bar{flex:1;height:2px;background:rgba(124,58,237,0.2);border-radius:1px;overflow:hidden}
+.lang-fill{height:100%;background:var(--violet-light);border-radius:1px}
+.lang-pct{font-size:11px;color:var(--muted);font-family:var(--mono);min-width:32px;text-align:right}
+
+/* SECTION WRAPPER */
+.page-wrap{max-width:1180px;margin:0 auto;padding:0 3rem}
+
+/* SECTION */
+section{padding:7rem 0;border-top:1px solid var(--border)}
+.sec-label{
+  font-family:var(--mono);font-size:11px;letter-spacing:0.12em;
+  color:var(--violet-light);text-transform:uppercase;
+  display:flex;align-items:center;gap:10px;margin-bottom:1.5rem;
+}
+.sec-label::after{content:'';flex:0 0 40px;height:1px;background:var(--border2)}
+.sec-title{
+  font-family:var(--serif);font-size:clamp(2rem,4vw,3rem);
+  font-weight:900;line-height:1.1;
+  color:var(--white);margin-bottom:3rem;
+}
+.sec-title em{color:var(--violet-light);font-style:italic}
+
+/* SKILLS */
+.skills-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.skill-col{background:var(--ink2);padding:28px 28px}
+.skill-col-head{
+  font-size:12px;color:var(--violet-light);
+  font-family:var(--mono);letter-spacing:0.06em;
+  margin-bottom:18px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+.skill-pills{display:flex;flex-wrap:wrap;gap:7px}
+.pill{
+  font-size:12px;padding:5px 12px;border-radius:6px;
+  font-family:var(--mono);
+  background:rgba(124,58,237,0.1);
+  border:1px solid var(--border2);
+  color:var(--lilac);
+  transition:all 0.15s;
+}
+.pill:hover{background:rgba(124,58,237,0.2);color:var(--white)}
+.pill.accent{background:rgba(167,139,250,0.15);border-color:rgba(167,139,250,0.35);color:#ddd6fe}
+
+/* TIMELINE */
+.timeline{display:grid;gap:0}
+.job-entry{
+  display:grid;
+  grid-template-columns:180px 1fr;
+  gap:0 3rem;
+  padding:3rem 0;
+  border-bottom:1px solid var(--border);
+  position:relative;
+}
+.job-entry:last-child{border-bottom:none}
+.job-entry::before{
+  content:'';
+  position:absolute;
+  left:180px;top:0;bottom:0;
+  width:1px;
+  background:var(--border);
+}
+.job-left{
+  padding-right:2rem;
+  padding-top:2px;
+}
+.job-period{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:0.06em;margin-bottom:6px}
+.job-co{font-size:13px;color:var(--violet-light);font-weight:500;margin-bottom:4px}
+.job-place{font-size:11px;color:var(--muted);font-family:var(--mono)}
+.job-right{}
+.job-title{font-family:var(--serif);font-size:1.35rem;font-weight:700;color:var(--white);margin-bottom:12px}
+.job-pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.job-pill{font-size:10px;font-family:var(--mono);padding:3px 9px;border-radius:4px;background:var(--ink3);border:1px solid var(--border);color:var(--muted)}
+.job-highlight{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(124,58,237,0.15);
+  border:1px solid var(--border2);
+  border-radius:6px;
+  padding:8px 14px;
+  font-size:12px;color:var(--lilac);
+  margin-bottom:14px;
+  font-family:var(--mono);
+}
+.job-highlight::before{content:'◈';color:var(--violet-light)}
+.job-body{color:var(--muted);font-size:13.5px;line-height:1.9}
+.job-body li{list-style:none;padding-left:16px;position:relative;margin-bottom:4px}
+.job-body li::before{content:'–';position:absolute;left:0;color:var(--border2)}
+
+/* EDU */
+.edu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-bottom:3rem}
+.edu-card{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:14px;padding:28px 28px;
+  position:relative;overflow:hidden;
+}
+.edu-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--violet);
+}
+.edu-degree{font-family:var(--serif);font-size:1.1rem;font-weight:700;color:var(--white);margin-bottom:6px}
+.edu-inst{font-size:13px;color:var(--violet-light);margin-bottom:4px}
+.edu-yr{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* CERTS */
+.cert-row{display:flex;flex-direction:column;gap:10px}
+.cert-card{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:10px;padding:16px 22px;
+  display:flex;align-items:center;gap:16px;
+}
+.cert-icon{
+  width:36px;height:36px;border-radius:8px;
+  background:rgba(124,58,237,0.15);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;flex-shrink:0;
+}
+.cert-name{font-size:13px;color:var(--white);flex:1}
+.cert-meta{text-align:right}
+.cert-org{font-size:11px;color:var(--violet-light);font-family:var(--mono)}
+.cert-date{font-size:11px;color:var(--muted);font-family:var(--mono)}
+
+/* CONTACT */
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.contact-card{
+  background:var(--ink2);border:1px solid var(--border);
+  border-radius:14px;padding:24px 26px;
+  text-decoration:none;display:flex;align-items:center;gap:16px;
+  transition:all 0.15s;color:var(--white);
+}
+.contact-card:hover{border-color:var(--violet-light);background:rgba(124,58,237,0.08);transform:translateY(-2px)}
+.contact-card-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:rgba(124,58,237,0.15);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.contact-lbl{font-size:11px;color:var(--muted);font-family:var(--mono);margin-bottom:3px}
+.contact-val{font-size:13px;color:var(--white)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2.5rem 0;text-align:center}
+footer p{font-size:12px;color:var(--muted);font-family:var(--mono)}
+footer span{color:var(--violet-light)}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* DECORATIVE NOISE BG */
+body::after{
+  content:'';
+  position:fixed;top:0;left:0;right:0;bottom:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:998;opacity:0.5;
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  #hero{grid-template-columns:1fr;gap:0}
+  .hero-left{padding:4rem 0 2rem;border-right:none;border-bottom:1px solid var(--border)}
+  .hero-right{padding:2rem 0 4rem}
+  .job-entry{grid-template-columns:1fr}
+  .job-entry::before{display:none}
+  .job-left{padding-bottom:12px}
+  .contact-layout{grid-template-columns:1fr}
+  nav{padding:0 1.5rem}
+  .nav-links{display:none}
+  .page-wrap{padding:0 1.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Emilly <em>Castro</em></div>
+  <ul class="nav-links">
+    <li><a href="#sobre">sobre</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#experiencia">experiência</a></li>
+    <li><a href="#formacao">formação</a></li>
+    <li><a href="#contato">contato</a></li>
+  </ul>
+  <a class="nav-cta" href="mailto:emilly.santana@tecnospeed.com.br">falar comigo →</a>
+</nav>
+
+<div id="hero" class="page-wrap" style="max-width:1180px;padding-top:60px">
+  <div class="hero-left">
+    <div class="hero-eyebrow">disponível para oportunidades</div>
+    <h1 class="hero-h1">
+      Consultora<br>
+      <span class="line2">Técnica N2</span>
+    </h1>
+    <p class="hero-desc">
+      Cloud, integrações e observabilidade — do incidente ao dashboard.<br>
+      Atendimento bilíngue, automações em Node.js e C#, QA em staging e liderança técnica quando o time precisou.
+    </p>
+    <div class="hero-chips">
+      <span class="chip">AWS</span>
+      <span class="chip">Grafana · Loki · Prometheus</span>
+      <span class="chip">Node.js · C#</span>
+      <span class="chip">Kibana</span>
+      <span class="chip">EN C1 · ES Fluente</span>
+      <span class="chip">QA staging</span>
+    </div>
+    <div class="hero-actions">
+      <button onclick="document.getElementById('experiencia').scrollIntoView({behavior:'smooth'})" class="btn btn-fill">ver experiência</button>
+      <button onclick="document.getElementById('contato').scrollIntoView({behavior:'smooth'})" class="btn btn-ghost">entrar em contato</button>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="info-block">
+      <div class="info-block-label">posição atual</div>
+      <div class="info-block-val"><strong>Consultora Técnica N2</strong><br>Grupo TecnoSpeed · Enterprise<br>mar/2025 — presente · Remota</div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat-mini">
+        <div class="stat-mini-n">N2</div>
+        <div class="stat-mini-l">nível de suporte</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-mini-n">+50%</div>
+        <div class="stat-mini-l">CSAT HostGator</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-mini-n">3</div>
+        <div class="stat-mini-l">idiomas</div>
+      </div>
+      <div class="stat-mini">
+        <div class="stat-mini-n">C1</div>
+        <div class="stat-mini-l">inglês avançado</div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-block-label">idiomas</div>
+      <div class="lang-row">
+        <div class="lang-item">
+          <span class="lang-name">Português</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+          <span class="lang-pct">nativo</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Inglês</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:90%"></div></div>
+          <span class="lang-pct">C1</span>
+        </div>
+        <div class="lang-item">
+          <span class="lang-name">Espanhol</span>
+          <div class="lang-bar"><div class="lang-fill" style="width:85%"></div></div>
+          <span class="lang-pct">fluente</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-block">
+      <div class="info-block-label">localização</div>
+      <div class="info-block-val">Uberlândia, MG · <strong>remota</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="page-wrap">
+<section id="skills" class="reveal">
+  <div class="sec-label">competências</div>
+  <h2 class="sec-title">Stack & <em>Skills</em></h2>
+
+  <div class="skills-columns">
+    <div class="skill-col">
+      <div class="skill-col-head">☁ cloud & infra</div>
+      <div class="skill-pills">
+        <span class="pill accent">AWS</span>
+        <span class="pill">Microsserviços</span>
+        <span class="pill">Linux · CentOS</span>
+        <span class="pill">cPanel · WHM</span>
+        <span class="pill">Plesk</span>
+        <span class="pill">Servidores</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-head">◉ observabilidade</div>
+      <div class="skill-pills">
+        <span class="pill accent">Grafana</span>
+        <span class="pill accent">Prometheus</span>
+        <span class="pill">Loki · LogQL</span>
+        <span class="pill">Tempo</span>
+        <span class="pill">Kibana</span>
+        <span class="pill">Elasticsearch</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-head">⌥ dev & automação</div>
+      <div class="skill-pills">
+        <span class="pill accent">Node.js</span>
+        <span class="pill accent">C#</span>
+        <span class="pill">TypeScript</span>
+        <span class="pill">JavaScript</span>
+        <span class="pill">CloudHumans</span>
+        <span class="pill">Eddies</span>
+        <span class="pill">HTML · CSS</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-head">⇄ integrações</div>
+      <div class="skill-pills">
+        <span class="pill">REST API</span>
+        <span class="pill">Postman</span>
+        <span class="pill">ERP</span>
+        <span class="pill">SQL</span>
+        <span class="pill">MongoDB</span>
+        <span class="pill">MySQL</span>
+        <span class="pill">XML · JSON</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-head">✓ qa & versioning</div>
+      <div class="skill-pills">
+        <span class="pill accent">GitHub · GitLab</span>
+        <span class="pill">QA Staging</span>
+        <span class="pill">Pull Requests</span>
+        <span class="pill">Pipeline CI</span>
+        <span class="pill">Jira</span>
+        <span class="pill">Zendesk</span>
+      </div>
+    </div>
+    <div class="skill-col">
+      <div class="skill-col-head">◈ liderança</div>
+      <div class="skill-pills">
+        <span class="pill accent">Tech Lead</span>
+        <span class="pill">Mentoria</span>
+        <span class="pill">Onboarding</span>
+        <span class="pill">Cobertura PO</span>
+        <span class="pill">Gestão de Fila</span>
+        <span class="pill">Metodologia Ágil</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<section id="experiencia" class="reveal">
+  <div class="sec-label">trajetória</div>
+  <h2 class="sec-title">Experiência <em>Profissional</em></h2>
+
+  <div class="timeline">
+
+    <div class="job-entry">
+      <div class="job-left">
+        <div class="job-period">mar/2025 — presente</div>
+        <div class="job-co">Grupo TecnoSpeed</div>
+        <div class="job-place">Remota · Enterprise</div>
+      </div>
+      <div class="job-right">
+        <div class="job-title">Consultora Técnica N2</div>
+        <div class="job-pills">
+          <span class="job-pill">AWS</span><span class="job-pill">Grafana</span><span class="job-pill">Node.js</span><span class="job-pill">C#</span><span class="job-pill">GitLab</span><span class="job-pill">Kibana</span><span class="job-pill">MongoDB</span><span class="job-pill">CloudHumans</span>
+        </div>
+        <div class="job-highlight">Tech Lead emergencial — reestruturação de equipe do zero</div>
+        <div class="job-highlight" style="background:rgba(167,139,250,0.12);border-color:rgba(167,139,250,0.35);color:#ddd6fe">Product Owner interina — cobertura durante férias da PO titular</div>
+        <ul class="job-body">
+          <li>Suporte avançado e consultivo para clientes de alto perfil no grupo Enterprise, com atendimento bilíngue (PT · EN · ES).</li>
+          <li>Resolução de casos escalados por consultores N1; análise de integrações, APIs e ERPs complexos.</li>
+          <li>Observabilidade: dashboards no Grafana com Loki/LogQL, Prometheus e Tempo; análise de logs no Kibana/Elasticsearch.</li>
+          <li>Desenvolvimento de scripts e automações customizadas em Node.js e C#, reduzindo trabalho manual da equipe.</li>
+          <li>Versionamento via GitHub/GitLab: branches, pull requests, revisão de código e gestão de pipelines.</li>
+          <li>Comitê de QA em ambiente staging — validação de merges antes de produção.</li>
+          <li>Implementação de fluxo automatizado de atendimento via CloudHumans + Eddies.</li>
+          <li>Madrinha de novos aspirantes: onboarding técnico, acompanhamento e mentoria.</li>
+          <li><strong style="color:#ddd6fe">Cobertura de Product Owner</strong> durante férias da PO titular: assumiu a gestão de backlog, priorização de demandas, comunicação com parceiros externos e alinhamento técnico do time — garantindo continuidade total das entregas sem nenhuma dependência da titular.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job-entry">
+      <div class="job-left">
+        <div class="job-period">jan/2025 — mar/2025</div>
+        <div class="job-co">Grupo TecnoSpeed</div>
+        <div class="job-place">Remota</div>
+        <div style="margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:rgba(124,58,237,0.18);border:1px solid rgba(167,139,250,0.4);border-radius:5px;padding:4px 10px;font-family:var(--mono);font-size:10px;color:#ddd6fe;letter-spacing:0.04em">↑ promovida por mérito</div>
+      </div>
+      <div class="job-right">
+        <div class="job-title">Consultora Técnica N1 — Trainee 2</div>
+        <ul class="job-body">
+          <li>Promovida por mérito após apenas 4 meses de empresa — reconhecimento pela qualidade técnica e velocidade de aprendizado acima da curva esperada para o período de trainee.</li>
+          <li>Suporte N1 com foco em resolução ágil e alta satisfação do cliente; criação de materiais de apoio e melhoria contínua dos processos do time.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job-entry">
+      <div class="job-left">
+        <div class="job-period">set/2024 — jan/2025</div>
+        <div class="job-co">Grupo TecnoSpeed</div>
+        <div class="job-place">Remota</div>
+      </div>
+      <div class="job-right">
+        <div class="job-title">Consultora Técnica N1 — Trainee 1</div>
+        <ul class="job-body">
+          <li>Entrada na empresa com foco em suporte N1; domínio acelerado de ERPs, APIs, Postman e SQL em curto período, base para a promoção rápida ao nível seguinte.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job-entry">
+      <div class="job-left">
+        <div class="job-period">nov/2023 — fev/2024</div>
+        <div class="job-co">HostGator</div>
+        <div class="job-place">América Latina · Remota</div>
+      </div>
+      <div class="job-right">
+        <div class="job-title">Assistente de Suporte Técnico N1</div>
+        <div class="job-pills">
+          <span class="job-pill">Linux / CentOS</span><span class="job-pill">cPanel</span><span class="job-pill">WHM</span><span class="job-pill">MySQL</span><span class="job-pill">JIRA</span><span class="job-pill">WordPress</span><span class="job-pill">Shopify</span>
+        </div>
+        <div class="job-highlight">+50% de aumento no CSAT</div>
+        <ul class="job-body">
+          <li>Suporte técnico especializado em hospedagem, e-mails e servidores Linux.</li>
+          <li>Integração de clientes com plataformas Shopify, Nuvemshop, Hotmart e WordPress.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job-entry">
+      <div class="job-left">
+        <div class="job-period">set/2022 — jul/2023</div>
+        <div class="job-co">Netflix</div>
+        <div class="job-place">Uberlândia, MG · Remota</div>
+      </div>
+      <div class="job-right">
+        <div class="job-title">Analista de Atendimento Bilíngue Jr</div>
+        <ul class="job-body">
+          <li>Atendimento bilíngue (PT · ES · EN) com foco em resolução técnica da plataforma.</li>
+          <li>Contribuição para melhoria contínua do serviço e comunicação eficaz com clientes internacionais.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job-entry">
+      <div class="job-left">
+        <div class="job-period">jul/2020 — jul/2022</div>
+        <div class="job-co">Garena</div>
+        <div class="job-place">Uberlândia, MG · Remota</div>
+      </div>
+      <div class="job-right">
+        <div class="job-title">Auxiliar de Treinamento e DP</div>
+        <ul class="job-body">
+          <li>Elaboração e ministração de treinamentos; planilhas automatizadas de análise de desempenho.</li>
+          <li>Onboarding, admissão de colaboradores, monitoria de qualidade e apoio em R&S.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FORMAÇÃO -->
+<section id="formacao" class="reveal">
+  <div class="sec-label">educação</div>
+  <h2 class="sec-title">Formação & <em>Certificados</em></h2>
+
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-degree">Bacharelado em Direito</div>
+      <div class="edu-inst">Faculdade Uniessa</div>
+      <div class="edu-yr">jan/2023 — jul/2027</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-degree">Tecnólogo em ADS</div>
+      <div class="edu-inst">Centro Universitário UniFatecie</div>
+      <div class="edu-yr">mai/2024 — pausado</div>
+    </div>
+  </div>
+
+  <div class="cert-row">
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div class="cert-name">Liderança Ambidestra: Buscando inovação e resultados</div>
+      <div class="cert-meta">
+        <div class="cert-org">Alura</div>
+        <div class="cert-date">jul/2025</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🏅</div>
+      <div class="cert-name">Segurança Psicológica: Lidere e construa ambientes de confiança</div>
+      <div class="cert-meta">
+        <div class="cert-org">Alura</div>
+        <div class="cert-date">jul/2025</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="reveal">
+  <div class="sec-label">contato</div>
+  <h2 class="sec-title">Vamos <em>conversar?</em></h2>
+  <p style="color:var(--muted);font-size:14px;max-width:480px;margin-bottom:2.5rem;line-height:1.9">
+    Disponível para novas oportunidades, consultoria técnica ou uma boa conversa sobre cloud, observabilidade e automações.
+  </p>
+
+  <div class="contact-layout">
+    <a class="contact-card" href="mailto:emilly.santana@tecnospeed.com.br">
+      <div class="contact-card-icon">✉</div>
+      <div>
+        <div class="contact-lbl">e-mail</div>
+        <div class="contact-val">emilly.santana@tecnospeed.com.br</div>
+      </div>
+    </a>
+    <a class="contact-card" href="https://linkedin.com/in/emillycsant" target="_blank">
+      <div class="contact-card-icon">in</div>
+      <div>
+        <div class="contact-lbl">linkedin</div>
+        <div class="contact-val">linkedin.com/in/emillycsant</div>
+      </div>
+    </a>
+    <div class="contact-card" style="cursor:pointer" onclick="window.open('https://wa.me/5534984442035','_blank')">
+      <div class="contact-card-icon">📱</div>
+      <div style="flex:1">
+        <div class="contact-lbl">whatsapp · telefone</div>
+        <div class="contact-val">(34) 9 8444-2035</div>
+      </div>
+      <button id="copy-btn" onclick="event.stopPropagation();navigator.clipboard.writeText('5534984442035').then(()=>{document.getElementById('copy-btn').textContent='copiado ✓';setTimeout(()=>document.getElementById('copy-btn').textContent='copiar',2000)})" style="font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:5px;background:rgba(124,58,237,0.2);border:1px solid rgba(167,139,250,0.3);color:#c4b5fd;cursor:pointer">copiar</button>
+    </div>
+    <div class="contact-card" style="cursor:default">
+      <div class="contact-card-icon">📍</div>
+      <div>
+        <div class="contact-lbl">localização</div>
+        <div class="contact-val">Uberlândia, MG — Remota</div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer class="page-wrap">
+  <p>© 2026 <span>Emilly Castro Santana</span> · Consultora Técnica · Cloud & Integrações · <button onclick="openGame()" style="background:none;border:none;color:rgba(124,58,237,0.4);font-family:var(--mono);font-size:11px;cursor:pointer;padding:0;transition:color 0.2s" onmouseover="this.style.color='#a78bfa'" onmouseout="this.style.color='rgba(124,58,237,0.4)'">◈ mini game</button></p>
+</footer>
+
+<!-- GAME MODAL -->
+<div id="game-modal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(10,7,16,0.96);display:none;align-items:center;justify-content:center;flex-direction:column">
+  <div style="text-align:center;margin-bottom:20px">
+    <div style="font-family:var(--serif);font-size:1.8rem;font-weight:900;color:#fff;margin-bottom:4px">Snake <em style="color:#a78bfa;font-style:italic">Cloud</em></div>
+    <div style="font-family:var(--mono);font-size:11px;color:var(--muted)">colete os <span style="color:#a78bfa">pacotes</span> · evite os <span style="color:#7c3aed">erros de log</span></div>
+  </div>
+
+  <div style="position:relative;border:1px solid rgba(124,58,237,0.4);border-radius:12px;overflow:hidden">
+    <canvas id="snake-canvas" width="400" height="400" style="display:block;background:#0f0c17"></canvas>
+    <div id="game-overlay" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,7,16,0.88)">
+      <div id="overlay-title" style="font-family:var(--serif);font-size:1.6rem;font-weight:900;color:#fff;margin-bottom:8px">pronta?</div>
+      <div id="overlay-sub" style="font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:24px">setas ou WASD para mover</div>
+      <button onclick="startGame()" style="font-family:var(--mono);font-size:13px;padding:10px 28px;background:var(--violet);color:#fff;border:none;border-radius:8px;cursor:pointer">iniciar</button>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;gap:24px;margin-top:16px">
+    <div style="font-family:var(--mono);font-size:12px;color:var(--muted)">pontos: <span id="score-val" style="color:#a78bfa;font-weight:500">0</span></div>
+    <div style="font-family:var(--mono);font-size:12px;color:var(--muted)">recorde: <span id="best-val" style="color:#c4b5fd;font-weight:500">0</span></div>
+    <button onclick="closeGame()" style="font-family:var(--mono);font-size:11px;padding:6px 16px;background:transparent;color:var(--muted);border:1px solid rgba(124,58,237,0.3);border-radius:6px;cursor:pointer">fechar ✕</button>
+  </div>
+</div>
+
+<script>
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}
+}),{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+
+const links = document.querySelectorAll('.nav-links a');
+const secs = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  secs.forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id });
+  links.forEach(a => {
+    a.style.color = a.getAttribute('href') === `#${cur}` ? '#a78bfa' : '';
+  });
+});
+
+// ── SNAKE GAME ──
+const modal = document.getElementById('game-modal');
+const canvas = document.getElementById('snake-canvas');
+const ctx = canvas.getContext('2d');
+const TILE = 20, COLS = 20, ROWS = 20;
+let snake, dir, nextDir, food, bugs, score, best = 0, loop, running = false;
+
+function openGame(){
+  modal.style.display = 'flex';
+  document.getElementById('game-overlay').style.display = 'flex';
+  document.getElementById('overlay-title').textContent = 'pronta?';
+  document.getElementById('overlay-sub').textContent = 'setas ou WASD para mover';
+  drawIdle();
+}
+function closeGame(){
+  modal.style.display = 'none';
+  clearInterval(loop);
+  running = false;
+}
+
+function drawIdle(){
+  ctx.fillStyle = '#0f0c17';
+  ctx.fillRect(0,0,400,400);
+  for(let i=0;i<COLS;i++) for(let j=0;j<ROWS;j++){
+    if((i+j)%2===0){ctx.fillStyle='rgba(124,58,237,0.04)';ctx.fillRect(i*TILE,j*TILE,TILE,TILE);}
+  }
+}
+
+function randCell(avoid=[]){
+  let c;
+  do { c={x:Math.floor(Math.random()*COLS),y:Math.floor(Math.random()*ROWS)} }
+  while(avoid.some(a=>a.x===c.x&&a.y===c.y));
+  return c;
+}
+
+function startGame(){
+  document.getElementById('game-overlay').style.display = 'none';
+  snake = [{x:10,y:10},{x:9,y:10},{x:8,y:10}];
+  dir = {x:1,y:0}; nextDir = {x:1,y:0};
+  food = randCell(snake);
+  bugs = [randCell([...snake,food])];
+  score = 0;
+  document.getElementById('score-val').textContent = 0;
+  running = true;
+  clearInterval(loop);
+  loop = setInterval(tick, 120);
+}
+
+function tick(){
+  dir = nextDir;
+  const head = {x:snake[0].x+dir.x, y:snake[0].y+dir.y};
+  if(head.x<0||head.x>=COLS||head.y<0||head.y>=ROWS||snake.some(s=>s.x===head.x&&s.y===head.y)||bugs.some(b=>b.x===head.x&&b.y===head.y)){
+    gameOver(); return;
+  }
+  snake.unshift(head);
+  if(head.x===food.x&&head.y===food.y){
+    score++;
+    document.getElementById('score-val').textContent = score;
+    if(score > best){ best = score; document.getElementById('best-val').textContent = best; }
+    food = randCell(snake);
+    if(score%3===0) bugs.push(randCell([...snake,food,...bugs]));
+  } else { snake.pop(); }
+  draw();
+}
+
+function draw(){
+  ctx.fillStyle='#0f0c17'; ctx.fillRect(0,0,400,400);
+  for(let i=0;i<COLS;i++) for(let j=0;j<ROWS;j++){
+    if((i+j)%2===0){ctx.fillStyle='rgba(124,58,237,0.04)';ctx.fillRect(i*TILE,j*TILE,TILE,TILE);}
+  }
+  // food — glowing package
+  ctx.fillStyle='#a78bfa';
+  ctx.beginPath();
+  ctx.roundRect(food.x*TILE+3,food.y*TILE+3,TILE-6,TILE-6,4);
+  ctx.fill();
+  ctx.fillStyle='#ddd6fe';
+  ctx.font='bold 10px monospace';
+  ctx.textAlign='center';
+  ctx.fillText('📦',food.x*TILE+TILE/2,food.y*TILE+TILE/2+4);
+
+  // bugs — error logs
+  bugs.forEach(b=>{
+    ctx.fillStyle='#4c1d95';
+    ctx.beginPath();
+    ctx.roundRect(b.x*TILE+3,b.y*TILE+3,TILE-6,TILE-6,4);
+    ctx.fill();
+    ctx.fillStyle='#c4b5fd';
+    ctx.font='bold 9px monospace';
+    ctx.textAlign='center';
+    ctx.fillText('✕',b.x*TILE+TILE/2,b.y*TILE+TILE/2+3);
+  });
+
+  // snake
+  snake.forEach((s,i)=>{
+    const t = i===0 ? '#7c3aed' : i===1 ? '#6d28d9' : `hsl(${260+i*2},60%,${Math.max(22,42-i*1.5)}%)`;
+    ctx.fillStyle = t;
+    ctx.beginPath();
+    ctx.roundRect(s.x*TILE+1,s.y*TILE+1,TILE-2,TILE-2,i===0?5:3);
+    ctx.fill();
+    if(i===0){
+      ctx.fillStyle='#ddd6fe';
+      ctx.font='8px monospace';
+      ctx.textAlign='center';
+      ctx.fillText('◈',s.x*TILE+TILE/2,s.y*TILE+TILE/2+3);
+    }
+  });
+}
+
+function gameOver(){
+  clearInterval(loop); running=false;
+  const ov = document.getElementById('game-overlay');
+  document.getElementById('overlay-title').textContent = score > 0 ? `${score} pts 🎉` : 'game over';
+  document.getElementById('overlay-sub').textContent = score >= best && score > 0 ? 'novo recorde!' : 'tente de novo';
+  ov.style.display='flex';
+}
+
+document.addEventListener('keydown', e=>{
+  if(!running) return;
+  const map = {ArrowUp:{x:0,y:-1},ArrowDown:{x:0,y:1},ArrowLeft:{x:-1,y:0},ArrowRight:{x:1,y:0},
+               w:{x:0,y:-1},s:{x:0,y:1},a:{x:-1,y:0},d:{x:1,y:0},
+               W:{x:0,y:-1},S:{x:0,y:1},A:{x:-1,y:0},D:{x:1,y:0}};
+  const nd = map[e.key];
+  if(nd && !(nd.x===-dir.x && nd.y===-dir.y)){
+    nextDir=nd;
+    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) e.preventDefault();
+  }
+});
+
+// touch swipe support
+let tx=0,ty=0;
+canvas.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+canvas.addEventListener('touchend',e=>{
+  if(!running) return;
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>Math.abs(dy)){
+    const nd=dx>0?{x:1,y:0}:{x:-1,y:0};
+    if(!(nd.x===-dir.x)) nextDir=nd;
+  } else {
+    const nd=dy>0?{x:0,y:1}:{x:0,y:-1};
+    if(!(nd.y===-dir.y)) nextDir=nd;
+  }
+},{passive:true});
+</script>
+</body>
+</html>
